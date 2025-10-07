@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>-KOYOTE ROJO- | VENTA DE LICORES 24H en Soacha</title>
+  <meta name="description" content="-KOYOTE ROJO-: venta de licores y bebidas a domicilio 24 horas en Soacha. Servicio confiable y rápido." />
+  <meta property="og:title" content="-KOYOTE ROJO- | VENTA DE LICORES 24H en Soacha" />
+  <meta property="og:description" content="Servicio 24 horas. Pide por WhatsApp. Solo 18+." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b132b" />
+
+  <!-- Favicon -->
+
+<!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="anonymous">
+
+  <!-- Schema.org JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "-KOYOTE ROJO-",
+    "url": "https://cyb-licores.example",
+    "priceRange": "$$",
+    "slogan": "Bebidas a domicilio 24H",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Soacha",
+      "addressRegion": "Cundinamarca",
+      "addressCountry": "CO"
+    },
+    "areaServed": ["Soacha","San Mateo","Terreros","Altico","Alrededores"],
+    "paymentAccepted": ["Efectivo","Nequi","Daviplata","Transferencia bancaria"],
+    "openingHours": "Mo-Su 00:00-23:59"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LiquorStore",
+    "name": "-KOYOTE ROJO-",
+    "url": "https://cyb-licores.example",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Soacha",
+      "addressRegion": "Cundinamarca",
+      "addressCountry": "CO"
+    },
+    "openingHours": "Mo-Su 00:00-23:59",
+    "areaServed": ["Soacha","San Mateo","Terreros","Altico","Alrededores"]
+  }
+  </script>
+
+  <style>
+    :root {
+      --primary: #0b132b;      /* navy profundo */
+      --accent:  #ffbe0b;      /* amarillo neón */
+      --text:    #111827;
+      --bg:      #0f172a;      /* fondo más oscuro */
+      --white:   #ffffff;
+      --muted:   #9ca3af;
+      --glass:   rgba(255,255,255,.68);
+      --stroke:  rgba(255,255,255,.35);
+      --shadow: 0 8px 20px rgba(0,0,0,.18);
+      --shadow-2: 0 10px 30px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; color: var(--white); background: radial-gradient(1000px 600px at 10% 10%, #16213e 0%, #0f172a 50%, #0b132b 100%); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .site-bg { position: fixed; inset: 0; z-index: -1; }
+    .site-bg::before {
+      content: ""; position: absolute; inset: 0;
+      background: url('bg-bebidas-psy.jpg') center/cover no-repeat, radial-gradient(1000px 500px at 20% 10%, rgba(255,255,255,.15), transparent 40%), linear-gradient(120deg,#171c2e,#0f172a);
+      filter: blur(10px); opacity: .2;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+
+    /* Header */
+    header { position: sticky; top: 0; background: rgba(17,24,39,.55); backdrop-filter: saturate(120%) blur(8px); box-shadow: var(--shadow); z-index: 100; }
+
+    .brand-name { display:flex; flex-direction:column; font-weight:900; color: var(--accent); line-height:1.05; }
+    .brand-line { font-size: 1rem; letter-spacing:.3px; }
+    .brand-sub { font-weight:800; font-size:.72rem; letter-spacing:.15em; color:#ffdf70; text-transform:uppercase; }
+    .hero-sub { font-size: clamp(1rem, 1.6vw, 1.2rem); color:#ffbe0b; }
+
+    nav { display: flex; justify-content: space-between; align-items: center; padding: .8rem 0; }
+    .logo { display:flex; align-items:center; gap:.6rem; }
+    .logo img { height: 36px; width: auto; }
+    .brand-name { font-weight: 900; color: var(--accent); letter-spacing: .2px; }
+    .menu { display:flex; list-style:none; gap: 1rem; }
+    .menu a { padding:.35rem .6rem; font-weight:700; color:#e5e7eb; border-radius: 999px; transition: background .2s, color .2s; }
+    .menu a:hover, .menu a.active { background: rgba(255,255,255,.08); color:#fff; }
+    @media (max-width: 860px) { .menu { display:none; } }
+
+    /* Hero */
+    .hero { padding: 2.6rem 0 2.2rem; }
+    .hero-inner { display:grid; grid-template-columns: 1.2fr .8fr; align-items:center; gap: 1.25rem; }
+    .hero h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); color:#fff; }
+    .hero p { color:#e5e7eb; margin-top:.4rem; }
+    .badges { display:flex; flex-wrap:wrap; gap:.5rem; margin: .9rem 0 1rem; }
+    .pill { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); padding:.4rem .7rem; border-radius:999px; font-weight:800; }
+    .ctas { display:flex; gap:.75rem; margin-top:.6rem; }
+    .btn { display:inline-flex; align-items:center; gap:.5rem; padding:.75rem 1.15rem; border-radius:999px; font-weight:900; border:0; cursor:pointer; transition: transform .15s, box-shadow .15s; }
+    .btn-primary { background: var(--accent); color:#111; }
+    .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-2); }
+    .hero-art img { width:100%; height:auto; filter: drop-shadow(0 14px 40px rgba(0,0,0,.35)); }
+    @media (max-width: 900px){ .hero-inner{ grid-template-columns:1fr; } .hero-art{ order:-1; } }
+
+    /* Secciones */
+    section { padding: 2.1rem 0; scroll-margin-top: 80px; }
+    h2 { text-align:center; color:#ffbe0b; margin-bottom: 1.3rem; font-size: 1.7rem; }
+
+    /* Grids */
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1rem; }
+    .card { background: var(--glass); border: 1px solid var(--stroke); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow-2); color:#0b1020; }
+    .card h3 { color: #0b132b; }
+    .card small { color: #334155; }
+    .card p { color: #111827; }
+
+    /* Zonas */
+    .zonas { display:flex; flex-wrap:wrap; gap:.5rem; justify-content:center; list-style:none; }
+    .zonas li { background: var(--accent); color:#111; padding:.45rem .75rem; border-radius: 999px; font-weight:800; }
+    .map-leaflet { margin-top: 1rem; height: 360px; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-2); background:#0b132b; }
+
+    /* Reseñas */
+    .reviews { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 1rem; }
+    .review { background: var(--glass); padding: 1rem; border-radius: 12px; box-shadow: var(--shadow-2); color:#0b1020; }
+    .stars { color: #ffc107; }
+
+    /* Footer */
+    footer { background:#0b1020; color:#e5e7eb; text-align:center; padding: 1.6rem 0; }
+
+    /* FAB WhatsApp */
+    .whatsapp-fab {
+      position: fixed; right: 16px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
+      background: #25D366; color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,.25); z-index: 300;
+    }
+    .whatsapp-fab svg { width: 28px; height: 28px; }
+
+    /* Animaciones reveal (diferentes) */
+    .reveal { opacity: 0; transform: translateY(8px) scale(.985); transition: opacity .45s ease, transform .45s ease; }
+    .reveal--visible { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce){ .reveal{ transition:none; } }
+  </style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+
+<style id="koyote-brand">
+  :root{ --display-font: 'Bebas Neue', Impact, 'Arial Black', system-ui, sans-serif; }
+
+  /* Circular logo */
+  img.brand-logo{
+    width: clamp(48px, 6vw, 72px);
+    height: clamp(48px, 6vw, 72px);
+    border-radius: 50%;
+    object-fit: cover;
+    background: radial-gradient(circle at 35% 35%, rgba(255,190,11,.28), rgba(0,0,0,.35)), #2b1a00;
+    padding: 5px;
+    box-shadow:
+      0 0 0 2px #8a4b00 inset,
+      0 0 0 4px #ffbe0b,
+      0 10px 26px rgba(0,0,0,.35);
+}
+
+  /* Headline uses attractive display font */
+  h1, .brand-line{
+    font-family: var(--display-font);
+    letter-spacing: .04em;
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+
+  .brand-sub, .hero-sub{
+    letter-spacing: .18em;
+  }
+</style>
+
+
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png">
+<link rel="shortcut icon" href="favicon.ico">
+
+
+<style id="koyote-scroll-anim">
+  html { scroll-behavior: smooth; }
+  a.home-link { display:inline-block; line-height:0; border-radius:50%; }
+  a.home-link:focus-visible { outline: 2px solid var(--accent, #ffbe0b); outline-offset: 3px; border-radius:50%; }
+  a.home-link:hover img.brand-logo { transform: scale(1.03) rotate(-1deg); }
+  img.brand-logo { transition: transform .25s ease; }
+
+  /* Section reveal animation */
+  section, .section { contain: layout paint; }
+  .section-reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; will-change: opacity, transform; }
+  .section-reveal.in-view { opacity: 1; transform: none; }
+
+  /* Active nav link state */
+  nav a.active { color: var(--accent, #ffbe0b) !important; text-shadow: 0 0 18px rgba(255,190,11,.35); }
+</style>
+
+</head>
+<body>
+<div id="top"></div>
+  <div class="site-bg" aria-hidden="true"></div>
+
+  <!-- Age Gate -->
+  <div id="age-gate" style="position:fixed; inset:0; background:rgba(0,0,0,.65); display:flex; align-items:center; justify-content:center; z-index:999;">
+    <div style="background:#fff; padding:1.25rem 1.25rem 1rem; border-radius:12px; width:min(92%,480px); text-align:center; box-shadow: var(--shadow)">
+      <h2 style="margin-bottom:.35rem; color:#0b132b">Solo para mayores de 18 años</h2>
+      <p style="font-size:.95rem; color:#333; margin-bottom: .85rem;">Al ingresar confirmas que eres mayor de edad y aceptas el consumo responsable.</p>
+      <button id="age-yes" class="btn btn-primary" aria-label="Tengo 18 años o más">Tengo 18 años o más</button>
+      <p style="margin-top:.6rem; font-size:.85rem; color:#666;">Prohíbese el expendio de bebidas embriagantes a menores de edad.</p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <nav class="container">
+      <a class="logo" href="#hero" aria-label="Ir al inicio">
+        <img class="brand-logo" src="logo-koyote-rojo.png" alt="Logo de -KOYOTE ROJO-">
+        <span class="brand-name"><strong class="brand-line">-KOYOTE ROJO-</strong><small class="brand-sub">VENTA DE LICORES</small></span>
+      </a>
+      <ul class="menu">
+        <li><a href="#ofertas">Ofertas</a></li>
+        <li><a href="#catalogo">Catálogo</a></li>
+        <li><a href="#diferenciales">Diferenciales</a></li>
+        <li><a href="#zonas">Zonas</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero" class="hero reveal">
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <h1>-KOYOTE ROJO-<br><span class="brand-sub hero-sub">VENTA DE LICORES</span></h1>
+        <p>Estamos preparados para las fiestas de diciembre 🎉. Cervezas, licores y vinos a tu puerta, a cualquier hora. Atención rápida y de gran calidad.</p>
+        <div class="badges">
+          <span class="pill">Servicio 24H</span>
+          <span class="pill">Diciembre festivo</span>
+          <span class="pill">Calidad de domicilio</span>
+          <span class="pill">Efectivo / Nequi / Daviplata</span>
+          <span class="pill">Cobertura Soacha</span>
+          <span class="pill">18+ Consumo responsable</span>
+        </div>
+        <div class="ctas">
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Hola%20KOYOTE%20ROJO%2C%20quiero%20hacer%20un%20pedido%20a%20domicilio%2024H" aria-label="Pedir por WhatsApp">Pedir por WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <img src="hero-bebidas.png" alt="Bodegón de cervezas y licores" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Ofertas -->
+  <section id="ofertas" class="reveal">
+    <div class="container">
+      <h2>Ofertas activas</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Combo Parranda Navideña</h3>
+          <p>12 cervezas + hielo + 2 mixers — <strong>$XX.XXX</strong></p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20el%20Combo%20Parranda%20Navide%C3%B1a%20de%20KOYOTE%20ROJO">Lo quiero</a>
+        </div>
+        <div class="card">
+          <h3>2x en Vinos para brindar</h3>
+          <p>Lleva 2 vinos seleccionados — <strong>$XX.XXX</strong></p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20la%20promo%202x%20en%20Vinos%20KOYOTE%20ROJO">Lo quiero</a>
+        </div>
+        <div class="card">
+          <h3>Ron + Mixers</h3>
+          <p>Ron 750ml + 2 tónicas — <strong>$XX.XXX</strong></p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20la%20promo%20Ron%20%2B%20Mixers%20KOYOTE%20ROJO">Lo quiero</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="reveal">
+    <div class="container">
+      <h2>Catálogo</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Cervezas</h3>
+          <small>Lager, Pilsen, Artesanales</small>
+          <p style="margin:.5rem 0;">Combos fríos listos para compartir.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20cervezas%20y%20combos%20de%20KOYOTE%20ROJO">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+          <h3>Licores</h3>
+          <small>Ron, Aguardiente, Whisky, Vodka</small>
+          <p style="margin:.5rem 0;">Marcas reconocidas y opciones económicas.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20licores%20a%20domicilio%20en%20KOYOTE%20ROJO">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+          <h3>Vinos</h3>
+          <small>Tintos, Blancos, Rosados, Espumosos</small>
+          <p style="margin:.5rem 0;">Para cenas, regalos y ocasiones especiales.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20vinos%20a%20domicilio%20en%20KOYOTE%20ROJO">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+          <h3>Mixers y Hielo</h3>
+          <small>Tónicas, Gaseosas, Agua, Hielo</small>
+          <p style="margin:.5rem 0;">Completa tu pedido con todo lo necesario.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20mixers%20y%20hielo%20de%20KOYOTE%20ROJO">Pedir por WhatsApp</a>
+        </div>
+        <div class="card">
+          <h3>Combos</h3>
+          <small>Ahorra en combos armados</small>
+          <p style="margin:.5rem 0;">Ej: 12 cervezas + hielo + snacks.</p>
+          <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Quiero%20un%20combo%20de%20KOYOTE%20ROJO">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciales -->
+  <section id="diferenciales" class="reveal">
+    <div class="container">
+      <h2>¿Por qué elegirnos?</h2>
+      <div class="grid">
+        <div class="card"><h3>Servicio 24H</h3><p>Te atendemos a cualquier hora, ideal para celebraciones.</p></div>
+        <div class="card"><h3>Preparados para diciembre</h3><p>Stock especial para novenas, Navidad y Año Nuevo.</p></div>
+        <div class="card"><h3>Calidad de domicilio</h3><p>Pedidos bien empacados, fríos y a tiempo.</p></div>
+        <div class="card"><h3>Pagos sencillos</h3><p>Efectivo, Nequi, Daviplata y transferencias.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Zonas de cobertura -->
+  <section id="zonas" class="reveal">
+    <div class="container">
+      <h2>Zonas de cobertura</h2>
+      <ul class="zonas">
+        <li>Soacha</li><li>San Mateo</li><li>Terreros</li><li>Altico</li><li>Alrededores</li>
+      </ul>
+      <div id="map-zonas" class="map-leaflet" role="region" aria-label="Mapa de cobertura: Soacha y sectores cercanos"></div>
+    </div>
+  </section>
+
+  <!-- Reseñas -->
+  <section id="reseñas" class="reveal">
+    <div class="container">
+      <h2>Reseñas</h2>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>“Llegó rápido a San Mateo y todo bien frío.” — <strong>Ana R.</strong></p></div>
+        <div class="review"><div class="stars">★★★★★</div><p>“Buena atención por WhatsApp, combos económicos.” — <strong>Juan D.</strong></p></div>
+        <div class="review"><div class="stars">★★★★☆</div><p>“Cumplieron con el tiempo. Recomendados.” — <strong>Laura G.</strong></p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="reveal">
+    <div class="container">
+      <h2>Preguntas frecuentes</h2>
+      <div class="grid">
+        <div class="card"><h3>¿Cómo hago el pedido?</h3><p>Escríbenos por WhatsApp, envíanos tu ubicación y elige tu combo.</p></div>
+        <div class="card"><h3>¿Qué medios de pago aceptan?</h3><p>Efectivo, Nequi, Daviplata y transferencias.</p></div>
+        <div class="card"><h3>¿Venden a menores?</h3><p>No. Solo atendemos a mayores de 18 años.</p></div>
+        <div class="card"><h3>¿Horario?</h3><p>Estamos 24H todos los días (sujeto a normativa local y disponibilidad).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="reveal">
+    <div class="container" style="text-align:center;">
+      <h2>Contacto</h2>
+      <a class="btn btn-primary" href="https://wa.me/57XXXXXXXXXX?text=Hola%20KOYOTE%20ROJO%2C%20quiero%20hacer%20un%20pedido%2024H" aria-label="Abrir WhatsApp">Abrir WhatsApp</a>
+      <p style="margin-top:.6rem; color:#a00; font-size:.9rem;">Prohíbese el expendio de bebidas embriagantes a menores de edad. Consuma responsablemente.</p>
+      <p style="margin-top:.3rem; color:#97a3b6; font-size:.85rem;">-KOYOTE ROJO- opera en Soacha; horarios 24H sujetos a regulación municipal.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>© <span id="year"></span> -KOYOTE ROJO- — 18+ Consumo responsable.</p>
+    </div>
+  </footer>
+
+  <!-- FAB WhatsApp -->
+  <a class="whatsapp-fab" href="https://wa.me/57XXXXXXXXXX?text=Hola%20KOYOTE%20ROJO%2C%20quiero%20hacer%20un%20pedido%2024H" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">
+    <svg viewBox="0 0 24 24" role="img" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.5 0 .21 5.29.21 11.83c0 2.08.54 4.11 1.58 5.91L0 24l6.4-1.75a11.8 11.8 0 0 0 5.64 1.44h.01c6.54 0 11.83-5.29 11.83-11.83a11.8 11.8 0 0 0-3.36-8.38zM12.05 21.44a9.6 9.6 0 0 1-4.9-1.34l-.35-.2-3.8 1.04 1.02-3.7-.23-.38a9.57 9.57 0 0 1-1.48-5.11c0-5.28 4.3-9.58 9.59-9.58a9.5 9.5 0 0 1 6.79 2.8 9.53 9.53 0 0 1 2.8 6.79c0 5.29-4.3 9.58-9.58 9.58zm5.57-7.22c-.3-.15-1.78-.88-2.06-.98-.27-.1-.47-.15-.67.15-.19.29-.77.97-.94 1.16-.17.2-.33.22-.62.08-.29-.15-1.23-.45-2.35-1.46-.87-.77-1.45-1.72-1.62-2-.17-.29-.02-.45.13-.59.13-.13.29-.33.43-.5.15-.17.2-.29.29-.48.1-.19.05-.36-.02-.5-.07-.15-.67-1.62-.92-2.2-.24-.57-.48-.49-.66-.49-.17 0-.36 0-.56 0-.19 0-.5.07-.76.36-.26.29-1 1.01-1 2.46s1.03 2.86 1.17 3.05c.15.19 2.06 3.15 5 4.4.7.3 1.24.47 1.65.61.7.22 1.33.2 1.83.12.56-.08 1.73-.71 1.97-1.39.24-.67.24-1.24.17-1.38-.06-.13-.24-.2-.54-.35z"/>
+    </svg>
+  </a>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin="anonymous"></script>
+
+  <!-- Scripts -->
+  <script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Age gate
+  (function(){
+    var gate = document.getElementById('age-gate');
+    var yes = document.getElementById('age-yes');
+    if(yes) yes.addEventListener('click', function(){ gate.style.display='none'; });
+  })();
+
+  // Reveal on scroll
+  (function(){
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+    var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!prefersReduced && 'IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('reveal--visible'); io.unobserve(e.target); } });
+      }, { threshold: .15 });
+      sections.forEach(function(s){ io.observe(s); });
+    } else {
+      sections.forEach(function(s){ s.classList.add('reveal--visible'); });
+    }
+  })();
+
+  // Active menu highlight
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.menu a'));
+    var idToLink = {};
+    links.forEach(function(a){ var h=a.getAttribute('href'); if(h && h.startsWith('#')) idToLink[h.slice(1)]=a; });
+    var secs = Array.prototype.slice.call(document.querySelectorAll('section'));
+    var last = null; var active='active';
+    function update(){
+      var fromTop = window.scrollY + 120;
+      var current = null;
+      secs.forEach(function(s){ if(s.offsetTop <= fromTop) current = s.id || current; });
+      if(current && idToLink[current]){ if(last) last.classList.remove(active); idToLink[current].classList.add(active); last=idToLink[current]; }
+    }
+    update(); window.addEventListener('scroll', update, {passive:true});
+  })();
+
+  // Leaflet map (Soacha centro + sectores)
+  (function(){
+    var el = document.getElementById('map-zonas');
+    if(!el || !window.L) return;
+    var map = L.map('map-zonas', { scrollWheelZoom: false });
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap contributors' }).addTo(map);
+    var places = [
+      { name:'Soacha', coords:[4.585, -74.214], radius: 7000 },
+      { name:'San Mateo', coords:[4.584, -74.221], radius: 3000 },
+      { name:'Terreros', coords:[4.601, -74.211], radius: 3000 },
+      { name:'Altico', coords:[4.587, -74.216], radius: 2500 }
+    ];
+    var bounds = L.latLngBounds();
+    places.forEach(function(p){
+      L.marker(p.coords).addTo(map).bindPopup(p.name);
+      L.circle(p.coords, { radius:p.radius, color:'#ffbe0b', fillColor:'#0ea5a0', fillOpacity:.15 }).addTo(map);
+      bounds.extend(p.coords);
+    });
+    map.fitBounds(bounds.pad(0.2));
+    setTimeout(function(){ map.invalidateSize(); }, 300);
+  })();
+  </script>
+
+<script id="koyote-scroll-anim-js">
+(function(){
+  const header = document.querySelector('header');
+  const getOffset = () => (header ? (header.offsetHeight || 0) : 0);
+
+  // Delegate clicks on in-page anchors for consistent offset behavior
+  document.addEventListener('click', function(e){
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = decodeURIComponent(a.getAttribute('href'));
+    if (!id || id === '#') return;
+    const target = document.querySelector(id);
+    if (!target) return;
+    e.preventDefault();
+    const headerOffset = getOffset() + 8;
+    const y = target.getBoundingClientRect().top + window.pageYOffset - headerOffset;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+    // If coming from a mobile menu, optionally close it (no-op if not present)
+    document.querySelectorAll('input[type="checkbox"][data-toggle], .menu-open').forEach(el => { el.checked = false; el.classList.remove('menu-open'); });
+    // Update URL hash without jump
+    history.pushState(null, '', id);
+  }, {passive:false});
+
+  // Make brand logo click scroll to top
+  const logoLink = document.querySelector('a.home-link[href="#top"]') || document.querySelector('img.brand-logo')?.closest('a');
+  if (logoLink){
+    logoLink.addEventListener('click', function(e){
+      // Let our global handler above do the smooth scroll (target is #top)
+    });
+  }
+
+  // Prepare sections for reveal animation
+  const sections = Array.from(document.querySelectorAll('main section, section, .section')).filter(s => s.id);
+  const allToReveal = Array.from(new Set([...sections, ...document.querySelectorAll('.section-reveal')]));
+
+  allToReveal.forEach(el => {
+    if (!el.classList.contains('section-reveal')) el.classList.add('section-reveal');
+  });
+
+  // IntersectionObserver for reveal + active nav link
+  const navLinks = Array.from(document.querySelectorAll('nav a[href^="#"]'));
+  const setActive = (id) => {
+    navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + id));
+  };
+
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+      }
+    });
+    // Determine the most visible section to set active nav
+    const visible = entries
+      .filter(en => en.isIntersecting)
+      .sort((a,b)=> b.intersectionRatio - a.intersectionRatio);
+    if (visible[0] && visible[0].target.id) {
+      setActive(visible[0].target.id);
+    }
+  }, { threshold: [0.2, 0.5, 0.8] });
+
+  sections.forEach(s => io.observe(s));
+})();
+</script>
+
+</body>
+</html>
